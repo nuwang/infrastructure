@@ -56,6 +56,20 @@ galaxy_dynamic_job_rules:
   - total_perspective_vortex/entity_resubmit.yml.j2
   - readme.txt
 
+# Pulsar object store staging for every Pulsar destination; unset leaves them as they are.
+# Needs a Galaxy release with galaxyproject/galaxy#24484 and Pulsar 0.16.3+ on every Pulsar server (production's
+# eb5662f predates it). Datasets on disk stores are streamed in either mode.
+#   stream: Galaxy streams inputs from the object store to Pulsar.
+#   redirect: Pulsar downloads inputs from presigned object store URLs where the store allows.
+# pulsar_object_store_staging: stream
+# Set metadata on the Pulsar servers. With object store staging, Pulsar 0.16.5+ (galaxyproject/pulsar#572) then
+# also uploads outputs to the object store, given the Galaxy outputs change (galaxyproject/galaxy#25246). Every Pulsar
+# server needs a Galaxy checkout and virtualenv at this path: see pulsar_galaxy_home in
+# host_vars/dev-pulsar.gvl.org.au.yml.
+# pulsar_remote_metadata_galaxy_home: /mnt/pulsar/galaxy
+# Record Pulsar's staging time and bytes per job (Galaxy 26.2+).
+# galaxy_pulsar_job_metrics: true
+
 galaxy_systemd_mode: gravity
 galaxy_systemd_env:
   [DRMAA_LIBRARY_PATH="/usr/lib/slurm-drmaa/lib/libdrmaa.so.1"]
